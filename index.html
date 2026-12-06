@@ -55,11 +55,11 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 /* shop */
-#shop{position:relative;height:170px;border-top:3px solid #111;background:#fff}
+#shop{position:relative;height:160px;border-bottom:3px solid #111;background:#fff;flex:0 0 auto}
 #awning{height:22px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);border-bottom:3px solid #111}
 #sign{position:absolute;left:12px;top:32px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap}
-#hanako{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:140px;mix-blend-mode:multiply}
-#say{position:absolute;right:10px;top:34px;max-width:150px;background:#fff;border:2.5px solid #111;border-radius:18px;padding:8px 12px;font-weight:900;font-size:15px;line-height:1.35;opacity:0;transition:opacity .15s}
+#hanako{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);height:128px;mix-blend-mode:multiply}
+#say{position:absolute;right:10px;top:36px;max-width:42%;background:#fff;border:3px solid #111;border-radius:18px;padding:10px 14px;font-weight:900;font-size:18px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:2}
 #say.on{opacity:1}
 /* overlays */
 .screen{position:absolute;inset:0;background:#f6f4ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:10}
@@ -106,13 +106,13 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
     <div class="score"><span id="time">60</span>秒</div>
   </div>
   <div id="timebar"><div id="timefill"></div></div>
-  <div id="field"></div>
   <div id="shop">
     <div id="awning"></div>
     <div id="sign">ハナコのパン屋</div>
     <img id="hanako" src="img/p01.png" alt="ハナコ">
     <div id="say"></div>
   </div>
+  <div id="field"></div>
 
   <div class="screen" id="start">
     <h1>パン屋の前で<br>大げんか!</h1>
