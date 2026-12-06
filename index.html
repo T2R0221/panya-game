@@ -101,9 +101,9 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 <body>
 <div id="app">
   <div id="hud">
-    <div class="score">パン <span id="score">0</span></div>
+    <div class="score"><span id="score">0</span>点</div>
     <div id="hearts"></div>
-    <div class="score"><span id="time">60</span>秒</div>
+    <div class="score">パン残り<span id="stock">25</span>個</div>
   </div>
   <div id="timebar"><div id="timefill"></div></div>
   <div id="shop">
@@ -122,6 +122,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
       <p>・ダンディ・ゴロウは<b>レア客</b>(3点)</p>
       <p>・ケンカ雲が出たら<b>連打</b>で止めよう</p>
       <p>・止められないと店が傷む。3回で閉店!</p>
+      <p>・パン25個が<b>売り切れたら営業終了</b>。早く売り切ろう</p>
     </div>
     <button class="btn" id="startBtn">開店!</button>
     <button id="replay">デモをもう一度見る</button>
@@ -160,8 +161,8 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 const $=id=>document.getElementById(id);
 const field=$('field'), app=$('app');
 const NORMAL=['p02','p03','p04','p05','p06'];
-const GAME_TIME=60, MAX_HP=3;
-let score,hp,timeLeft,running,ents,lastT,spawnT,fightT,elapsed,sayTimer;
+const STOCK=25, MAX_HP=3;
+let score,hp,stock,running,ents,lastT,spawnT,fightT,elapsed,sayTimer;
 
 const heartSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.8 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#111':'none'}" stroke="#111" stroke-width="2"/></svg>`;
 function drawHearts(){ $('hearts').innerHTML=[0,1,2].map(i=>heartSVG(i<hp)).join(''); }
@@ -204,6 +205,8 @@ function spawnCustomer(){
 function serve(e){
   if(!running||e.dead) return;
   e.dead=true; const pts=e.rare?3:1; score+=pts; $('score').textContent=score;
+  stock--; $('stock').textContent=stock; $('timefill').style.width=(stock/STOCK*100)+'%';
+  if(stock<=0){ say('完売!ありがとう!'); end(true); }
   pop(e.x+48,e.y+20,e.rare?'+3 まいど!':'+1');
   say(e.rare?'あら、素敵なおじさま♪':['まいど!','ありがとう!','また来てね♪'][Math.random()*3|0]);
   e.el.classList.add('served'); remove(e,400);
@@ -245,9 +248,7 @@ function damage(e){
 
 function loop(now){
   if(!running) return;
-  const dt=Math.min(0.1,(now-lastT)/1000); lastT=now; elapsed+=dt; timeLeft-=dt;
-  $('time').textContent=Math.max(0,Math.ceil(timeLeft));
-  $('timefill').style.width=Math.max(0,timeLeft/GAME_TIME*100)+'%';
+  const dt=Math.min(0.1,(now-lastT)/1000); lastT=now; elapsed+=dt;
   spawnT-=dt; fightT-=dt;
   if(spawnT<=0){ spawnCustomer(); spawnT=Math.max(0.55,1.4-elapsed*0.015)*(0.7+Math.random()*0.6); }
   if(fightT<=0){ spawnFight(); fightT=Math.max(2.8,6.5-elapsed*0.06)*(0.8+Math.random()*0.5); }
@@ -261,12 +262,11 @@ function loop(now){
       else damage(e);
     }
   }
-  if(timeLeft<=0 && running) end(true);
   if(running) requestAnimationFrame(loop);
 }
 
 function start(){
-  score=0; hp=MAX_HP; timeLeft=GAME_TIME; elapsed=0; ents=[]; spawnT=0.3; fightT=4;
+  score=0; hp=MAX_HP; stock=STOCK; $('stock').textContent=stock; $('timefill').style.width='100%'; elapsed=0; ents=[]; spawnT=0.3; fightT=4;
   field.innerHTML=''; $('score').textContent='0'; drawHearts();
   $('start').classList.add('hide'); $('result').classList.add('hide');
   $('hanako').src='img/p01.png'; running=true; lastT=performance.now();
@@ -279,12 +279,12 @@ function end(timeUp){
     field.innerHTML=''; ents=[];
     const best=Math.max(getBest(),score); setBest(best);
     $('resImg').src=timeUp?'img/p15.png':'img/p14.png';
-    $('resLine').textContent=timeUp?'本日の営業終了!よくやった!':'ず…ずびばぜん…(閉店)';
+    $('resLine').textContent=timeUp?`完売!営業時間 ${elapsed.toFixed(1)}秒`:'ず…ずびばぜん…(閉店)';
     $('resScore').textContent=score+'点';
-    $('resRank').textContent=score>=40?'伝説のハナコ':score>=20?'商店街の番長':'看板娘';
+    $('resRank').textContent=score>=45?'伝説のハナコ':score>=30?'商店街の番長':'看板娘';
     $('best2').textContent='ハイスコア:'+best;
     $('result').classList.remove('hide');
-  },timeUp?200:600);
+  },timeUp?900:600);
 }
 /* ---------- block browser zoom while playing ---------- */
 (function(){
