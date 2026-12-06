@@ -27,7 +27,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 #hud .score{font-size:22px}
 #hearts{display:flex;gap:4px}
 #hearts svg{width:22px;height:22px}
-.shelf{position:absolute;left:50px;right:calc(44% + 60px);top:30px;bottom:5px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));column-gap:2px;padding:0 4px;border-left:3px solid #111;border-right:3px solid #111;background:repeating-linear-gradient(to bottom,transparent 0 calc(20% - 3px),#111 calc(20% - 3px) 20%);box-sizing:border-box}
+.shelf{position:absolute;left:50px;right:calc(44% + 60px);top:42px;bottom:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));column-gap:2px;padding:0 4px;border-left:3px solid #111;border-right:3px solid #111;background:repeating-linear-gradient(to bottom,transparent 0 calc(20% - 3px),#111 calc(20% - 3px) 20%);box-sizing:border-box}
 .shelf svg{width:100%;height:calc(100% - 4px);align-self:start;transition:opacity .25s,transform .25s}
 .shelf svg.gone{opacity:.12;transform:translateY(3px) scale(.85)}
 /* field */
@@ -56,11 +56,12 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 /* shop */
-#shop{position:relative;height:160px;border-bottom:3px solid #111;background:#fff;flex:0 0 auto}
-#awning{height:22px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);border-bottom:3px solid #111}
-#sign{position:absolute;left:12px;top:32px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap}
+#shop{position:relative;height:172px;border-bottom:3px solid #111;background:#fff;flex:0 0 auto}
+.awn{position:absolute;left:0;right:0;top:0;height:34px;z-index:2;filter:drop-shadow(0 3px 0 #111)}
+.awn i{display:block;height:100%;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);-webkit-mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x;mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x}
+#sign{position:absolute;left:12px;top:42px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap}
 #hanako{position:absolute;left:56%;bottom:2px;transform:translateX(-50%);height:128px;mix-blend-mode:multiply}
-#say{position:absolute;right:8px;top:36px;max-width:34%;background:#fff;border:3px solid #111;border-radius:18px;padding:10px 14px;font-weight:900;font-size:18px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:2}
+#say{position:absolute;right:8px;top:44px;max-width:34%;background:#fff;border:3px solid #111;border-radius:18px;padding:10px 14px;font-weight:900;font-size:18px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:2}
 #say.on{opacity:1}
 /* overlays */
 .screen{position:absolute;inset:0;background:#f6f4ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:10}
@@ -80,26 +81,26 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 /* title demo */
 #demo{z-index:11;padding:0;background:#f6f4ee;cursor:pointer}
 #dStage{position:relative;width:100%;height:100%;overflow:hidden;background:repeating-linear-gradient(90deg,#f6f4ee 0 46px,#efece4 46px 48px)}
-#dStage .ground{position:absolute;left:0;right:0;top:0;height:160px;background:#fff;border-bottom:3px solid #111;box-sizing:border-box}
-#dStage .aw{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);border-bottom:3px solid #111;z-index:2}
-#dSign{position:absolute;left:12px;top:32px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap;z-index:1}
+#dStage .ground{position:absolute;left:0;right:0;top:0;height:172px;background:#fff;border-bottom:3px solid #111;box-sizing:border-box}
+
+#dSign{position:absolute;left:12px;top:42px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap;z-index:1}
 .actor{position:absolute;mix-blend-mode:multiply;opacity:0;pointer-events:none}
-#dHana{height:128px;left:56%;margin-left:-55px;top:28px;transform-origin:50% 100%;z-index:1}
-#dTake{height:20%;left:62%;top:calc(160px + 12%)}
-#dGoro{height:20%;left:8%;top:calc(160px + 12%)}
-#dCloud{height:32%;left:0;right:0;margin:0 auto;top:calc(160px + 6%)}
-#dBoro{height:20%;left:0;right:0;margin:0 auto;top:calc(160px + 10%)}
+#dHana{height:128px;left:56%;margin-left:-55px;top:39px;transform-origin:50% 100%;z-index:1}
+#dTake{height:20%;left:62%;top:calc(172px + 12%)}
+#dGoro{height:20%;left:8%;top:calc(172px + 12%)}
+#dCloud{height:32%;left:0;right:0;margin:0 auto;top:calc(172px + 6%)}
+#dBoro{height:20%;left:0;right:0;margin:0 auto;top:calc(172px + 10%)}
 .dsay{position:absolute;background:#fff;border:2.5px solid #111;border-radius:18px;padding:8px 12px;font-weight:900;font-size:16px;line-height:1.35;opacity:0;pointer-events:none;white-space:nowrap}
-#dSay{right:8px;top:36px;font-size:18px;white-space:normal;max-width:34%;border-width:3px;z-index:2}
-#dSay2{left:8%;top:calc(160px + 4%)}
+#dSay{right:8px;top:44px;font-size:18px;white-space:normal;max-width:34%;border-width:3px;z-index:2}
+#dSay2{left:8%;top:calc(172px + 4%)}
 .dsfx{position:absolute;font-family:'Dela Gothic One',sans-serif;font-size:40px;opacity:0;pointer-events:none;text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff}
-#dSfx1{left:8%;top:calc(160px + 3%);rotate:-12deg}
-#dSfx2{right:8%;top:calc(160px + 34%);rotate:10deg}
-#dLogo{position:absolute;left:0;right:0;top:calc(160px + 36%);text-align:center;font-size:44px;line-height:1.15;opacity:0;pointer-events:none;text-shadow:4px 4px 0 #fff,-4px -4px 0 #fff,4px -4px 0 #fff,-4px 4px 0 #fff}
+#dSfx1{left:8%;top:calc(172px + 3%);rotate:-12deg}
+#dSfx2{right:8%;top:calc(172px + 34%);rotate:10deg}
+#dLogo{position:absolute;left:0;right:0;top:calc(172px + 36%);text-align:center;font-size:44px;line-height:1.15;opacity:0;pointer-events:none;text-shadow:4px 4px 0 #fff,-4px -4px 0 #fff,4px -4px 0 #fff,-4px 4px 0 #fff}
 #dSkip{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:13px;font-weight:900;color:#555;z-index:2}
 #dSkip span{background:#fff;padding:3px 10px;border-radius:10px;border:2px solid #111;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-#replay{background:none;border:2px solid #111;border-radius:30px;padding:8px 18px;font-family:inherit;font-weight:900;font-size:14px;min-height:44px;cursor:pointer}
+#toTitle,#replay{background:none;border:2px solid #111;border-radius:30px;padding:8px 18px;font-family:inherit;font-weight:900;font-size:14px;min-height:44px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
     <div class="score">パン残り<span id="stock">25</span>個</div>
   </div>
   <div id="shop">
-    <div id="awning"></div>
+    <div class="awn" id="awning"><i></i></div>
     <div id="sign">ハナコのパン屋</div>
     <div class="shelf" id="breads" aria-label="パンの在庫"></div>
     <img id="hanako" src="img/p01.png" alt="ハナコ">
@@ -136,9 +137,9 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 
   <div class="screen" id="demo" aria-label="タイトルデモ">
     <div id="dStage">
-      <div class="ground"></div><div class="aw"></div>
+      <div class="ground"></div><div class="awn"><i></i></div>
       <div id="dSign">ハナコのパン屋</div>
-      <div class="shelf" id="dBreads" style="z-index:1;bottom:auto;height:125px"></div>
+      <div class="shelf" id="dBreads" style="z-index:1;bottom:auto;height:124px"></div>
       <img class="actor" id="dGoro" src="img/p08.png" alt="">
       <img class="actor" id="dTake" src="img/p02.png" alt="">
       <img class="actor" id="dCloud" src="img/p13.png" alt="">
@@ -160,6 +161,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
     <p id="resScore">0</p>
     <p id="resRank"></p>
     <button class="btn" id="retryBtn">もう一回</button>
+    <button id="toTitle" class="sub">タイトルへ戻る</button>
     <p id="best2" style="font-size:14px;color:#555;margin:0"></p>
   </div>
 </div>
@@ -388,6 +390,7 @@ $('replay').addEventListener('click',runDemo);
 
 $('startBtn').addEventListener('click',()=>{clearTimeout(idleTimer);start();});
 $('retryBtn').addEventListener('click',start);
+$('toTitle').addEventListener('click',()=>{ $('result').classList.add('hide'); $('start').classList.remove('hide'); showBest(); runDemo(); });
 hp=MAX_HP; drawHearts(); drawBreads(); $('dBreads').innerHTML=breadsHTML(); showBest();
 runDemo();
 })();
