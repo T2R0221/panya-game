@@ -16,6 +16,9 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#2b2a27;overflow:hidden}
+html,body,#app,#app *{touch-action:none;-webkit-touch-callout:none}
+html,body{overscroll-behavior:none;position:fixed;inset:0;width:100%}
+img{-webkit-user-drag:none;user-select:none}
 body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{position:relative;max-width:480px;height:100dvh;margin:0 auto;background:#f6f4ee;overflow:hidden;display:flex;flex-direction:column}
 .dela{font-family:'Dela Gothic One',system-ui,sans-serif}
@@ -283,6 +286,15 @@ function end(timeUp){
     $('result').classList.remove('hide');
   },timeUp?200:600);
 }
+/* ---------- block browser zoom while playing ---------- */
+(function(){
+  const stop=e=>e.preventDefault();
+  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
+  document.addEventListener('touchmove',e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+  // iOS: a fast second tap triggers double-tap zoom; cancel touchend except on buttons (they need click)
+  document.addEventListener('touchend',e=>{ if(!e.target.closest('button')) e.preventDefault(); },{passive:false});
+})();
+
 /* ---------- title demo ---------- */
 let demoTimers=[], demoAnims=[], idleTimer=null;
 const D=id=>$(id);
