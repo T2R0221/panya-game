@@ -27,8 +27,9 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 #hud .score{font-size:22px}
 #hearts{display:flex;gap:4px}
 #hearts svg{width:22px;height:22px}
-#timebar{height:6px;background:#ddd}
-#timefill{height:100%;background:#111;width:100%;transition:width .2s linear}
+#breads{display:flex;justify-content:center;gap:2px;padding:5px 6px;background:#fff;border-bottom:3px solid #111}
+#breads svg{flex:1 1 0;max-width:22px;height:auto;transition:opacity .25s,transform .25s}
+#breads svg.gone{opacity:.12;transform:translateY(3px) scale(.85)}
 /* field */
 #field{position:relative;flex:1;overflow:hidden;background:repeating-linear-gradient(90deg,#f6f4ee 0 46px,#efece4 46px 48px)}
 .cust{position:absolute;width:96px;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:enter .35s ease-out}
@@ -105,7 +106,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
     <div id="hearts"></div>
     <div class="score">パン残り<span id="stock">25</span>個</div>
   </div>
-  <div id="timebar"><div id="timefill"></div></div>
+  <div id="breads" aria-label="パンの在庫"></div>
   <div id="shop">
     <div id="awning"></div>
     <div id="sign">ハナコのパン屋</div>
@@ -165,6 +166,8 @@ const STOCK=25, MAX_HP=3;
 let score,hp,stock,running,ents,lastT,spawnT,fightT,elapsed,sayTimer;
 
 const heartSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.8 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#111':'none'}" stroke="#111" stroke-width="2"/></svg>`;
+const BREAD='<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14C2 6 7 2 12 2s10 4 10 12q0 2-2 2H4q-2 0-2-2z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M8 6l2 5M12 5l2 6M16 6l1.5 4" stroke="#111" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+function drawBreads(){ $('breads').innerHTML=BREAD.repeat(STOCK); }
 function drawHearts(){ $('hearts').innerHTML=[0,1,2].map(i=>heartSVG(i<hp)).join(''); }
 
 function getBest(){ try{return +localStorage.getItem('panya_best')||0}catch(e){return 0} }
@@ -205,7 +208,7 @@ function spawnCustomer(){
 function serve(e){
   if(!running||e.dead) return;
   e.dead=true; const pts=e.rare?3:1; score+=pts; $('score').textContent=score;
-  stock--; $('stock').textContent=stock; $('timefill').style.width=(stock/STOCK*100)+'%';
+  stock--; $('stock').textContent=stock; const bs=$('breads').children; if(bs[stock]) bs[stock].classList.add('gone');
   if(stock<=0){ say('完売!ありがとう!'); end(true); }
   pop(e.x+48,e.y+20,e.rare?'+3 まいど!':'+1');
   say(e.rare?'あら、素敵なおじさま♪':['まいど!','ありがとう!','また来てね♪'][Math.random()*3|0]);
@@ -266,7 +269,7 @@ function loop(now){
 }
 
 function start(){
-  score=0; hp=MAX_HP; stock=STOCK; $('stock').textContent=stock; $('timefill').style.width='100%'; elapsed=0; ents=[]; spawnT=0.3; fightT=4;
+  score=0; hp=MAX_HP; stock=STOCK; $('stock').textContent=stock; drawBreads(); elapsed=0; ents=[]; spawnT=0.3; fightT=4;
   field.innerHTML=''; $('score').textContent='0'; drawHearts();
   $('start').classList.add('hide'); $('result').classList.add('hide');
   $('hanako').src='img/p01.png'; running=true; lastT=performance.now();
@@ -366,7 +369,7 @@ $('replay').addEventListener('click',runDemo);
 
 $('startBtn').addEventListener('click',()=>{clearTimeout(idleTimer);start();});
 $('retryBtn').addEventListener('click',start);
-hp=MAX_HP; drawHearts(); showBest();
+hp=MAX_HP; drawHearts(); drawBreads(); showBest();
 runDemo();
 })();
 </script>
