@@ -78,21 +78,22 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 /* title demo */
 #demo{z-index:11;padding:0;background:#f6f4ee;cursor:pointer}
 #dStage{position:relative;width:100%;height:100%;overflow:hidden;background:repeating-linear-gradient(90deg,#f6f4ee 0 46px,#efece4 46px 48px)}
-#dStage .ground{position:absolute;left:0;right:0;bottom:0;height:28%;background:#fff;border-top:3px solid #111}
-#dStage .aw{position:absolute;left:0;right:0;bottom:28%;height:22px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);border-top:3px solid #111;border-bottom:3px solid #111}
+#dStage .ground{position:absolute;left:0;right:0;top:0;height:160px;background:#fff;border-bottom:3px solid #111;box-sizing:border-box}
+#dStage .aw{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);border-bottom:3px solid #111;z-index:1}
+#dSign{position:absolute;left:12px;top:32px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap;z-index:1}
 .actor{position:absolute;mix-blend-mode:multiply;opacity:0;pointer-events:none}
-#dHana{height:24%;left:0;right:0;margin:0 auto;bottom:2%}
-#dTake{height:22%;left:62%;top:34%}
-#dGoro{height:22%;left:8%;top:34%}
-#dCloud{height:34%;left:0;right:0;margin:0 auto;top:24%}
-#dBoro{height:22%;left:0;right:0;margin:0 auto;top:30%}
+#dHana{height:128px;left:0;right:0;margin:0 auto;top:28px;transform-origin:50% 0;z-index:1}
+#dTake{height:20%;left:62%;top:calc(160px + 12%)}
+#dGoro{height:20%;left:8%;top:calc(160px + 12%)}
+#dCloud{height:32%;left:0;right:0;margin:0 auto;top:calc(160px + 6%)}
+#dBoro{height:20%;left:0;right:0;margin:0 auto;top:calc(160px + 10%)}
 .dsay{position:absolute;background:#fff;border:2.5px solid #111;border-radius:18px;padding:8px 12px;font-weight:900;font-size:16px;line-height:1.35;opacity:0;pointer-events:none;white-space:nowrap}
-#dSay{right:6%;bottom:22%}
-#dSay2{left:8%;top:24%}
+#dSay{right:10px;top:36px;font-size:18px;white-space:normal;max-width:42%;border-width:3px;z-index:2}
+#dSay2{left:8%;top:calc(160px + 4%)}
 .dsfx{position:absolute;font-family:'Dela Gothic One',sans-serif;font-size:40px;opacity:0;pointer-events:none;text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff}
-#dSfx1{left:8%;top:18%;rotate:-12deg}
-#dSfx2{right:8%;top:52%;rotate:10deg}
-#dLogo{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:44px;line-height:1.15;opacity:0;pointer-events:none;text-shadow:4px 4px 0 #fff,-4px -4px 0 #fff,4px -4px 0 #fff,-4px 4px 0 #fff}
+#dSfx1{left:8%;top:calc(160px + 3%);rotate:-12deg}
+#dSfx2{right:8%;top:calc(160px + 34%);rotate:10deg}
+#dLogo{position:absolute;left:0;right:0;top:calc(160px + 36%);text-align:center;font-size:44px;line-height:1.15;opacity:0;pointer-events:none;text-shadow:4px 4px 0 #fff,-4px -4px 0 #fff,4px -4px 0 #fff,-4px 4px 0 #fff}
 #dSkip{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:13px;font-weight:900;color:#555;z-index:2}
 #dSkip span{background:#fff;padding:3px 10px;border-radius:10px;border:2px solid #111;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
@@ -132,7 +133,8 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 
   <div class="screen" id="demo" aria-label="タイトルデモ">
     <div id="dStage">
-      <div class="aw"></div><div class="ground"></div>
+      <div class="ground"></div><div class="aw"></div>
+      <div id="dSign">ハナコのパン屋</div>
       <img class="actor" id="dGoro" src="img/p08.png" alt="">
       <img class="actor" id="dTake" src="img/p02.png" alt="">
       <img class="actor" id="dCloud" src="img/p13.png" alt="">
@@ -316,7 +318,7 @@ function runDemo(){
   D('demo').classList.remove('hide');
   const stage=D('dStage');
   // 1. Hanako opens the shop
-  at(100,()=>{ A(D('dHana'),[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:450}); });
+  at(100,()=>{ A(D('dHana'),[{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:450}); });
   at(500,()=>bubble(D('dSay'),'いらっしゃいませ〜♪'));
   // 2. Goro (left) and Takeshi (right) walk in
   at(1500,()=>{
@@ -341,7 +343,7 @@ function runDemo(){
   // 4. Hanako gets angry
   at(5000,()=>{
     D('dHana').src='img/p15.png';
-    A(D('dHana'),[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.35) translateY(-14px)'},{opacity:1,transform:'scale(1.25) translateY(-10px)'}],{duration:280});
+    A(D('dHana'),[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.3) translateY(4px)'},{opacity:1,transform:'scale(1.2) translateY(2px)'}],{duration:280});
     bubble(D('dSay'),'店の前でケンカしない!');
     A(stage,[{transform:'translateY(-6px)'},{transform:'translateY(6px)'},{transform:'translateY(0)'}],{duration:220,fill:'none'});
   });
