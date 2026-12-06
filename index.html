@@ -300,7 +300,7 @@ function end(timeUp){
   setTimeout(()=>{
     field.innerHTML=''; ents=[];
     const best=Math.max(getBest(),total); setBest(best);
-    $('resImg').src=timeUp?'img/p15.png':'img/p14.png';
+    $('resImg').src=!timeUp?'img/p14.png':(total>=80?'img/p01.png':'img/p15.png');
     $('resLine').textContent=timeUp?`完売!営業時間 ${secs.toFixed(1)}秒`:'ず…ずびばぜん…(閉店)';
     $('resBreak').innerHTML=timeUp
       ?`<span>販売・仲裁</span><b>${score}点</b><span>タイムボーナス</span><b>+${timeBonus}点</b><span>ハートボーナス(${hp}×5)</span><b>+${heartBonus}点</b>`
