@@ -100,13 +100,13 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
   <div id="shop">
     <div id="awning"></div>
     <div id="sign">ハナコのパン屋</div>
-    <img id="hanako" src="img/p01.jpg" alt="ハナコ">
+    <img id="hanako" src="img/p01.png" alt="ハナコ">
     <div id="say"></div>
   </div>
 
   <div class="screen" id="start">
     <h1>パン屋の前で<br>大げんか!</h1>
-    <img src="img/p01.jpg" alt="">
+    <img src="img/p01.png" alt="">
     <div class="rules">
       <p>・お客さんを<b>タップ</b>してパンを渡そう</p>
       <p>・ダンディ・ゴロウは<b>レア客</b>(3点)</p>
@@ -121,11 +121,11 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
   <div class="screen" id="demo" aria-label="タイトルデモ">
     <div id="dStage">
       <div class="aw"></div><div class="ground"></div>
-      <img class="actor" id="dGoro" src="img/p08.jpg" alt="">
-      <img class="actor" id="dTake" src="img/p02.jpg" alt="">
-      <img class="actor" id="dCloud" src="img/p13.jpg" alt="">
-      <img class="actor" id="dBoro" src="img/p14.jpg" alt="">
-      <img class="actor" id="dHana" src="img/p01.jpg" alt="">
+      <img class="actor" id="dGoro" src="img/p08.png" alt="">
+      <img class="actor" id="dTake" src="img/p02.png" alt="">
+      <img class="actor" id="dCloud" src="img/p13.png" alt="">
+      <img class="actor" id="dBoro" src="img/p14.png" alt="">
+      <img class="actor" id="dHana" src="img/p01.png" alt="">
       <div class="dsfx" id="dSfx1">ドカン!</div>
       <div class="dsfx" id="dSfx2">バキッ!</div>
       <div class="dsay" id="dSay"></div>
@@ -136,7 +136,7 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
   </div>
 
   <div class="screen hide" id="result">
-    <img id="resImg" src="img/p15.jpg" alt="">
+    <img id="resImg" src="img/p15.png" alt="">
     <p id="resLine"></p>
     <p id="resScore">0</p>
     <p id="resRank"></p>
@@ -162,9 +162,9 @@ function showBest(){ const b=getBest(); $('best').textContent=b?`ハイスコア
 
 function say(text,angry){
   const s=$('say'); s.textContent=text; s.classList.add('on');
-  $('hanako').src=angry?'img/p15.jpg':'img/p01.jpg';
+  $('hanako').src=angry?'img/p15.png':'img/p01.png';
   clearTimeout(sayTimer);
-  sayTimer=setTimeout(()=>{s.classList.remove('on');$('hanako').src='img/p01.jpg'},angry?1100:700);
+  sayTimer=setTimeout(()=>{s.classList.remove('on');$('hanako').src='img/p01.png'},angry?1100:700);
 }
 function pop(x,y,text){
   const p=document.createElement('div'); p.className='pop'; p.textContent=text;
@@ -185,7 +185,7 @@ function spawnCustomer(){
   const spot=freeSpot(96,130); if(!spot) return;
   const el=document.createElement('div'); el.className='cust'+(rare?' rare':'');
   el.style.left=spot.x+'px'; el.style.top=spot.y+'px';
-  el.innerHTML=`<img src="img/${rare?'p08':NORMAL[Math.random()*NORMAL.length|0]}.jpg" alt=""><div class="pat"><i></i></div>`;
+  el.innerHTML=`<img src="img/${rare?'p08':NORMAL[Math.random()*NORMAL.length|0]}.png" alt=""><div class="pat"><i></i></div>`;
   const life=Math.max(2.2,4.5-elapsed*0.04);
   const e={type:'c',el,x:spot.x,y:spot.y,life,t:life,rare};
   el.addEventListener('pointerdown',ev=>{ev.preventDefault();serve(e)});
@@ -205,7 +205,7 @@ function spawnFight(){
   const need=4+Math.min(4,Math.floor(elapsed/15));
   const life=Math.max(2.6,4-elapsed*0.02);
   const sfx=['ドカン!','バキッ!','ボコッ!','ドタバタ!'][Math.random()*4|0];
-  el.innerHTML=`<img src="img/p13.jpg" alt=""><div class="sfx">${sfx}</div><div class="ring"><i></i></div><div class="hp"></div>`;
+  el.innerHTML=`<img src="img/p13.png" alt=""><div class="sfx">${sfx}</div><div class="ring"><i></i></div><div class="hp"></div>`;
   const e={type:'f',el,x:spot.x,y:spot.y,need,hit:0,life,t:life};
   drawHP(e);
   el.addEventListener('pointerdown',ev=>{ev.preventDefault();hitFight(e)});
@@ -259,7 +259,7 @@ function start(){
   score=0; hp=MAX_HP; timeLeft=GAME_TIME; elapsed=0; ents=[]; spawnT=0.3; fightT=4;
   field.innerHTML=''; $('score').textContent='0'; drawHearts();
   $('start').classList.add('hide'); $('result').classList.add('hide');
-  $('hanako').src='img/p01.jpg'; running=true; lastT=performance.now();
+  $('hanako').src='img/p01.png'; running=true; lastT=performance.now();
   say('いらっしゃいませ〜♪');
   requestAnimationFrame(loop);
 }
@@ -268,7 +268,7 @@ function end(timeUp){
   setTimeout(()=>{
     field.innerHTML=''; ents=[];
     const best=Math.max(getBest(),score); setBest(best);
-    $('resImg').src=timeUp?'img/p15.jpg':'img/p14.jpg';
+    $('resImg').src=timeUp?'img/p15.png':'img/p14.png';
     $('resLine').textContent=timeUp?'本日の営業終了!よくやった!':'ず…ずびばぜん…(閉店)';
     $('resScore').textContent=score+'点';
     $('resRank').textContent=score>=40?'伝説のハナコ':score>=20?'商店街の番長':'看板娘';
@@ -286,7 +286,7 @@ function hide(el,d){ A(el,[{opacity:1},{opacity:0}],{duration:d||200}); }
 function clearDemo(){
   demoTimers.forEach(clearTimeout); demoTimers=[];
   demoAnims.forEach(a=>a.cancel()); demoAnims=[];
-  D('dHana').src='img/p01.jpg';
+  D('dHana').src='img/p01.png';
 }
 function runDemo(){
   clearTimeout(idleTimer); clearDemo();
@@ -317,7 +317,7 @@ function runDemo(){
   at(3900,()=>A(D('dSfx2'),[{opacity:0,transform:'scale(2.5)'},{opacity:1,transform:'scale(1)'}],{duration:220}));
   // 4. Hanako gets angry
   at(5000,()=>{
-    D('dHana').src='img/p15.jpg';
+    D('dHana').src='img/p15.png';
     A(D('dHana'),[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.35) translateY(-14px)'},{opacity:1,transform:'scale(1.25) translateY(-10px)'}],{duration:280});
     bubble(D('dSay'),'店の前でケンカしない!');
     A(stage,[{transform:'translateY(-6px)'},{transform:'translateY(6px)'},{transform:'translateY(0)'}],{duration:220,fill:'none'});
