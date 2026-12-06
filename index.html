@@ -212,11 +212,14 @@ function spawnCustomer(){
   el.addEventListener('pointerdown',ev=>{ev.preventDefault();serve(e)});
   field.appendChild(el); ents.push(e);
 }
+// customers arrive at a steady interval that shrinks over time (1.2s → 0.5s)
+function spawnGap(){ return Math.max(0.5,1.2-elapsed*0.025); }
 function serve(e){
   if(!running||e.dead) return;
   e.dead=true; const pts=e.rare?3:1; score+=pts; $('score').textContent=score;
   stock--; $('stock').textContent=stock; const bs=$('breads').children; if(bs[stock]) bs[stock].classList.add('gone');
   if(stock<=0){ say('完売!ありがとう!'); end(true); }
+  else spawnT=Math.min(spawnT,0.15); // next customer comes right after a sale
   pop(e.x+48,e.y+20,e.rare?'+3 まいど!':'+1');
   say(e.rare?'あら、素敵なおじさま♪':['まいど!','ありがとう!','また来てね♪'][Math.random()*3|0]);
   e.el.classList.add('served'); remove(e,400);
@@ -260,7 +263,7 @@ function loop(now){
   if(!running) return;
   const dt=Math.min(0.1,(now-lastT)/1000); lastT=now; elapsed+=dt;
   spawnT-=dt; fightT-=dt;
-  if(spawnT<=0){ spawnCustomer(); spawnT=Math.max(0.55,1.4-elapsed*0.015)*(0.7+Math.random()*0.6); }
+  if(spawnT<=0){ spawnCustomer(); spawnT=spawnGap(); }
   if(fightT<=0){ spawnFight(); fightT=Math.max(2.8,6.5-elapsed*0.06)*(0.8+Math.random()*0.5); }
   for(const e of ents.slice()){
     if(e.dead) continue;
@@ -298,7 +301,7 @@ function end(timeUp){
       ?`<span>販売・仲裁</span><b>${score}点</b><span>タイムボーナス</span><b>+${timeBonus}点</b><span>ハートボーナス(${hp}×5)</span><b>+${heartBonus}点</b>`
       :`<span>販売・仲裁</span><b>${score}点</b><span>閉店のためボーナスなし</span><b></b>`;
     $('resScore').textContent=total+'点';
-    $('resRank').textContent=total>=70?'伝説のハナコ':total>=50?'商店街の番長':'看板娘';
+    $('resRank').textContent=total>=100?'伝説のハナコ':total>=80?'商店街の番長':'看板娘';
     $('best2').textContent='ハイスコア:'+best;
     $('result').classList.remove('hide');
   },timeUp?900:600);
