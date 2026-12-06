@@ -57,8 +57,9 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 /* shop */
 #shop{position:relative;height:172px;border-bottom:3px solid #111;background:#fff;flex:0 0 auto}
-.awn{position:absolute;left:0;right:0;top:0;height:34px;z-index:2;filter:drop-shadow(0 3px 0 #111)}
-.awn i{display:block;height:100%;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);-webkit-mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x;mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x}
+.awn{position:absolute;left:0;right:0;top:0;height:37px;z-index:2}
+.awn::before{content:'';position:absolute;inset:0;background:#111;-webkit-mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 14px,transparent 14.5px) 0 22px/24px 15px repeat-x;mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 14px,transparent 14.5px) 0 22px/24px 15px repeat-x}
+.awn i{display:block;position:relative;height:34px;background:repeating-linear-gradient(90deg,#111 0 24px,#fff 24px 48px);-webkit-mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x;mask:linear-gradient(#000,#000) top/100% 22px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 22px/24px 12px repeat-x}
 #sign{position:absolute;left:12px;top:42px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:15px;line-height:1;border:3px solid #111;padding:6px 5px;background:#fff;white-space:nowrap}
 #hanako{position:absolute;left:56%;bottom:2px;transform:translateX(-50%);height:128px;mix-blend-mode:multiply}
 #say{position:absolute;right:8px;top:44px;max-width:34%;background:#fff;border:3px solid #111;border-radius:18px;padding:10px 14px;font-weight:900;font-size:18px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:2}
