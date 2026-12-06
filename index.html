@@ -27,8 +27,9 @@ body{font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#111;touch-action:
 #hud .score{font-size:22px}
 #hearts{display:flex;gap:4px}
 #hearts svg{width:22px;height:22px}
-.shelf{position:absolute;left:50px;right:calc(44% + 60px);top:42px;bottom:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));column-gap:2px;padding:0 4px;border-left:3px solid #111;border-right:3px solid #111;background:repeating-linear-gradient(to bottom,transparent 0 calc(20% - 3px),#111 calc(20% - 3px) 20%);box-sizing:border-box}
-.shelf svg{width:100%;height:calc(100% - 4px);align-self:start;transition:opacity .25s,transform .25s}
+.shelf{position:absolute;left:50px;right:calc(44% + 60px);top:42px;bottom:6px;display:flex;flex-direction:column;border-left:3px solid #111;border-right:3px solid #111;box-sizing:border-box}
+.shelf .row{flex:1 1 0;min-height:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 2px 1px;border-bottom:3px solid #111;box-sizing:border-box}
+.shelf svg{display:block;width:18%;height:auto;max-height:100%;transition:opacity .25s,transform .25s}
 .shelf svg.gone{opacity:.12;transform:translateY(3px) scale(.85)}
 /* field */
 #field{position:relative;flex:1;overflow:hidden;background:repeating-linear-gradient(90deg,#f6f4ee 0 46px,#efece4 46px 48px)}
@@ -176,9 +177,9 @@ const STOCK=25, MAX_HP=3;
 let score,hp,stock,running,ents,lastT,spawnT,fightT,elapsed,sayTimer;
 
 const heartSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.8 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#111':'none'}" stroke="#111" stroke-width="2"/></svg>`;
-const ANPAN='<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 13.5Q2 4 12 4T22 13.5Q22 16 19.5 16H4.5Q2 16 2 13.5Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="12" cy="8.2" r="1.7" fill="#111"/><ellipse cx="10.2" cy="6.6" rx=".55" ry=".35" fill="#111"/><ellipse cx="13.6" cy="6.4" rx=".55" ry=".35" fill="#111"/><ellipse cx="12.2" cy="5.8" rx=".5" ry=".3" fill="#111"/></svg>';
-const CREAM='<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M3 16Q1.5 10 5.5 7.5Q6.5 3.5 10.5 4Q12.5 1 16 3.5Q20 3.5 20.5 7.5Q23 10.5 21 16Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M6 8l1.5 2M10.8 4.6l.6 2.6M15.8 4l-.4 2.7M20 8l-1.6 1.6" stroke="#111" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
-function breadsHTML(){ let h=''; for(let i=0;i<STOCK;i++) h+=(i%2?CREAM:ANPAN); return h; }
+const ANPAN='<svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><path d="M2 13.5Q2 4 12 4T22 13.5Q22 16 19.5 16H4.5Q2 16 2 13.5Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="12" cy="8.2" r="1.7" fill="#111"/><ellipse cx="10.2" cy="6.6" rx=".55" ry=".35" fill="#111"/><ellipse cx="13.6" cy="6.4" rx=".55" ry=".35" fill="#111"/><ellipse cx="12.2" cy="5.8" rx=".5" ry=".3" fill="#111"/></svg>';
+const CREAM='<svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><path d="M3 16Q1.5 10 5.5 7.5Q6.5 3.5 10.5 4Q12.5 1 16 3.5Q20 3.5 20.5 7.5Q23 10.5 21 16Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M6 8l1.5 2M10.8 4.6l.6 2.6M15.8 4l-.4 2.7M20 8l-1.6 1.6" stroke="#111" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+function breadsHTML(){ let h=''; for(let r=0;r<5;r++){ h+='<div class="row">'; for(let c=0;c<5;c++){ const i=r*5+c; if(i<STOCK) h+=(i%2?CREAM:ANPAN); } h+='</div>'; } return h; }
 function drawBreads(){ $('breads').innerHTML=breadsHTML(); }
 function drawHearts(){ $('hearts').innerHTML=[0,1,2].map(i=>heartSVG(i<hp)).join(''); }
 
@@ -222,7 +223,7 @@ function spawnGap(){ return Math.max(0.5,1.2-elapsed*0.025); }
 function serve(e){
   if(!running||e.dead) return;
   e.dead=true; const pts=e.rare?3:1; score+=pts; $('score').textContent=score;
-  stock--; $('stock').textContent=stock; const bs=$('breads').children; if(bs[stock]) bs[stock].classList.add('gone');
+  stock--; $('stock').textContent=stock; const bs=$('breads').querySelectorAll('svg'); if(bs[stock]) bs[stock].classList.add('gone');
   if(stock<=0){ say('完売!ありがとう!'); end(true); }
   else spawnT=Math.min(spawnT,0.15); // next customer comes right after a sale
   pop(e.x+48,e.y+20,e.rare?'+3 まいど!':'+1');
